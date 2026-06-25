@@ -27,6 +27,7 @@ import { authProvider } from "./authProvider";
 export const App = () => (
   <Admin
     dataProvider={dataProvider}
+    authProvider={authProvider}
     theme={darkTheme}
     layout={Layout}
     title="EventSync Admin"
