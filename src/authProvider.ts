@@ -1,6 +1,6 @@
 export const authProvider = {
   login: async ({ username, password }: { username: string; password: string }) => {
-    const response = await fetch("http://localhost:3000/api/auth/login", {
+    const response = await fetch("http://localhost:3000/api/auth", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

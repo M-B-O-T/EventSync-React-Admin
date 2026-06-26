@@ -1,7 +1,7 @@
 import { Admin, Resource } from "react-admin";
 import { darkTheme } from "./theme";
 import { Layout } from "./Layout";
-// ... tes imports de resources
+
 import { EventList } from "./operations/Event/EventList";
 import { EventCreate } from "./operations/Event/EventCreate";
 import { EventEdit } from "./operations/Event/EventEdit";
@@ -22,12 +22,13 @@ import { QuestionList } from "./operations/Question/QuestionList";
 
 import { dataProvider } from "./dataProvider";
 import { authProvider } from "./authProvider";
-
+import { CustomLoginPage } from "./LoginPage";
 
 export const App = () => (
   <Admin
     dataProvider={dataProvider}
     authProvider={authProvider}
+    loginPage={CustomLoginPage}
     theme={darkTheme}
     layout={Layout}
     title="EventSync Admin"
