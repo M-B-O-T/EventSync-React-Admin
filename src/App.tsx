@@ -23,6 +23,7 @@ import { QuestionList } from "./operations/Question/QuestionList";
 import { dataProvider } from "./dataProvider";
 import { authProvider } from "./authProvider";
 import { CustomLoginPage } from "./LoginPage";
+import Dashboard from "./Dashboard";
 
 export const App = () => (
   <Admin
@@ -32,6 +33,7 @@ export const App = () => (
     theme={darkTheme}
     layout={Layout}
     title="EventSync Admin"
+    dashboard={Dashboard}
   >
     <Resource name="events"    list={EventList}    create={EventCreate}  edit={EventEdit} />
     <Resource name="sessions"  list={SessionList}  create={SessionCreate} edit={SessionEdit} />
