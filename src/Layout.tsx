@@ -5,9 +5,11 @@ import {
   MenuItemLink,
   AppBar,
   TitlePortal,
+  useSidebarState,
 } from "react-admin";
 import { Box, Typography } from "@mui/material";
 import BoltIcon from "@mui/icons-material/Bolt";
+import DashboardIcon from "@mui/icons-material/Dashboard";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import PeopleIcon from "@mui/icons-material/People";
@@ -27,85 +29,101 @@ const CustomAppBar = () => (
   </AppBar>
 );
 
-const CustomMenu = () => (
-  <Menu>
-    <Box
-      sx={{
-        px: 2.5,
-        py: 2,
-        borderBottom: "0.5px solid #1a1a1a",
-        display: "flex",
-        alignItems: "center",
-        gap: 1.2,
-      }}
-    >
+const CustomMenu = () => {
+  const [sidebarOpen] = useSidebarState();
+
+  return (
+    <Menu>
       <Box
         sx={{
-          width: 28,
-          height: 28,
-          borderRadius: "6px",
-          bgcolor: "#2ecc71",
+          px: sidebarOpen ? 2.5 : 1,
+          py: 2,
+          borderBottom: "0.5px solid #1a1a1a",
           display: "flex",
           alignItems: "center",
-          justifyContent: "center",
+          gap: 1.2,
+          overflow: "hidden",
+          justifyContent: sidebarOpen ? "flex-start" : "center",
         }}
       >
-        <BoltIcon sx={{ fontSize: 16, color: "#000" }} />
+        <Box
+          sx={{
+            width: 28,
+            height: 28,
+            minWidth: 28,
+            borderRadius: "6px",
+            bgcolor: "#2ecc71",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            flexShrink: 0,
+          }}
+        >
+          <BoltIcon sx={{ fontSize: 16, color: "#000" }} />
+        </Box>
+
+        {sidebarOpen && (
+          <Box sx={{ overflow: "hidden", whiteSpace: "nowrap" }}>
+            <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#fff", lineHeight: 1 }}>
+              EventSync
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: 9,
+                color: "#555",
+                textTransform: "uppercase",
+                letterSpacing: "0.1em",
+              }}
+            >
+              Admin
+            </Typography>
+          </Box>
+        )}
       </Box>
 
-      <Box>
-        <Typography sx={{ fontSize: 13, fontWeight: 500, color: "#fff", lineHeight: 1 }}>
-          EventSync
-        </Typography>
+      <MenuItemLink to="/" primaryText="Dashboard" leftIcon={<DashboardIcon />} />
+
+      {sidebarOpen && (
         <Typography
           sx={{
             fontSize: 9,
-            color: "#555",
+            color: "#444",
             textTransform: "uppercase",
-            letterSpacing: "0.1em",
+            letterSpacing: "0.12em",
+            px: 2.5,
+            pt: 2,
+            pb: 0.5,
           }}
         >
-          Admin
+          Contenu
         </Typography>
-      </Box>
-    </Box>
+      )}
 
-    <Typography
-      sx={{
-        fontSize: 9,
-        color: "#444",
-        textTransform: "uppercase",
-        letterSpacing: "0.12em",
-        px: 2.5,
-        pt: 2,
-        pb: 0.5,
-      }}
-    >
-      Contenu
-    </Typography>
+      <MenuItemLink to="/events" primaryText="Événements" leftIcon={<CalendarMonthIcon />} />
+      <MenuItemLink to="/sessions" primaryText="Sessions" leftIcon={<AccessTimeIcon />} />
+      <MenuItemLink to="/speakers" primaryText="Intervenants" leftIcon={<PeopleIcon />} />
+      <MenuItemLink to="/rooms" primaryText="Salles" leftIcon={<MeetingRoomIcon />} />
 
-    <MenuItemLink to="/events" primaryText="Événements" leftIcon={<CalendarMonthIcon />} />
-    <MenuItemLink to="/sessions" primaryText="Sessions" leftIcon={<AccessTimeIcon />} />
-    <MenuItemLink to="/speakers" primaryText="Intervenants" leftIcon={<PeopleIcon />} />
-    <MenuItemLink to="/rooms" primaryText="Salles" leftIcon={<MeetingRoomIcon />} />
+      {sidebarOpen && (
+        <Typography
+          sx={{
+            fontSize: 9,
+            color: "#444",
+            textTransform: "uppercase",
+            letterSpacing: "0.12em",
+            px: 2.5,
+            pt: 2,
+            pb: 0.5,
+          }}
+        >
+          Interactions
+        </Typography>
+      )}
 
-    <Typography
-      sx={{
-        fontSize: 9,
-        color: "#444",
-        textTransform: "uppercase",
-        letterSpacing: "0.12em",
-        px: 2.5,
-        pt: 2,
-        pb: 0.5,
-      }}
-    >
-      Interactions
-    </Typography>
-
-    <MenuItemLink to="/questions" primaryText="Questions" leftIcon={<QuestionAnswerIcon />} />
-  </Menu>
-);
+      <MenuItemLink to="/questions" primaryText="Questions" leftIcon={<QuestionAnswerIcon />} />
+    </Menu>
+  );
+};
 
 export const Layout = (props: LayoutProps) => (
   <RaLayout
